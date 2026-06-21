@@ -22,7 +22,7 @@ public class Cliente {
     }
 
     public void setNome(String nome) {
-        this.nome = nome;
+        this.nome = sanitizar(nome);
     }
 
     public String getEmail() {
@@ -30,7 +30,7 @@ public class Cliente {
     }
 
     public void setEmail(String email) {
-        this.email = email;
+        this.email = sanitizar(email);
     }
 
     public String getTelefone() {
@@ -38,7 +38,15 @@ public class Cliente {
     }
 
     public void setTelefone(String telefone) {
-        this.telefone = telefone;
+        this.telefone = sanitizar(telefone);
+    }
+
+    private String sanitizar(String valor) {
+        if (valor == null) return null;
+        if (valor.matches(".*<.*>.*")) {
+            throw new RuntimeException("Entrada inválida: tags HTML não são permitidas");
+        }
+        return valor;
     }
     
 }
